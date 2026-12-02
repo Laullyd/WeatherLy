@@ -19,6 +19,8 @@ import { useState, useEffect } from 'react';
 import './dashboard.css'
 
 let pageHeight;
+let infoCardHeight;
+let infoCardBottom;
 function WeatherDashboard() {
   const [dashSearchedState, setDashSearchedState] = useState('not-searched');
   const [dashNoteState, setDashNoteState] = useState('no-note');
@@ -26,6 +28,7 @@ function WeatherDashboard() {
   const [loadingStatus, setLoadingStatus] = useState('locations-loading');
   const [validState, setValidationState] = useState(true);
   const [timeOfDay, setTimeOfDay] = useState('');
+  const [infoCardSize, setInfoCardSize] = useState('small');
   const location = useLocation();
   const navigate = useNavigate();
   const [selectedLocationObj, weatherDataObj] = location.state || {};
@@ -45,22 +48,26 @@ function WeatherDashboard() {
     timeOfTheDay = 'night-midnt';
   }
 
+  // useEffect(() => {
+  //   const loadNote = () => {
+  //     setTimeout(() => {
+  //       setDashNoteState('note');
+  //     }, 5000);
+  //   }
+  //   document.onload = loadNote();
+  //   return () => document.removeEventListener('load', loadNote);
+  // }, [])
   useEffect(() => {
-    const loadNote = () => {
-      setTimeout(() => {
-        setDashNoteState('note');
-      }, 5000);
-    }
-    document.onload = loadNote();
-    return () => document.removeEventListener('load', loadNote);
-  }, [])
-  useEffect(() => {
+    const infoCard = document.getElementById('info-card');
+    const infoCardBottom = infoCard.getBoundingClientRect().bottom + window.scrollY;
     const resetPageHeight = () => {
-      pageHeight = (Number.parseInt(document.documentElement.scrollHeight) + 15).toString();
+      pageHeight = infoCardBottom + 15;
     }
+    console.log('pageHieght:', pageHeight);
+    console.log('infoCardBottom:', infoCardBottom);
     document.onload = resetPageHeight();
     return () => document.removeEventListener('load', resetPageHeight);
-  }, [pageHeight])
+  }, [infoCardSize]);
   useEffect(() => {
     const loadBackground = () => {
       if (timeOfTheDay === 'early-morning') {
@@ -154,7 +161,7 @@ function WeatherDashboard() {
         <Header validStateSetter={setValidationState} searchStateSetter={setDashSearchedState} selectedLocation={selectedLocation} weatherDataSetter={setWeatherData} loadingStatusState={loadingStatus} 
         statusStateSetter={setDashModalStatus} validState={validState} dashSearchedState={dashSearchedState} navigate={navigate} />
         <WeatherSummary selectedLocation={selectedLocation} weatherData={weatherData} />
-        <InfoCard selectedLocation={selectedLocation} weatherData={weatherData} />
+        <InfoCard weatherData={weatherData} infoCardSizeSetter={setInfoCardSize} />
       </div>
     </div>
   ) 
@@ -343,11 +350,11 @@ function Location({ selectedLocation }) {
     </p>
   )
 }
-function InfoCard({ selectedLocation, weatherData }) {
+function InfoCard({ weatherData, infoCardSizeSetter }) {
   return (
     <div id='info-card'>
       <Current weatherData={weatherData} />
-      <Forecast weatherData={weatherData} />
+      <Forecast weatherData={weatherData} infoCardSizeSetter={infoCardSizeSetter} />
     </div>
   )
 }
@@ -389,7 +396,7 @@ function Current({ weatherData }) {
     </div>
   )
 }
-function Forecast({ weatherData }) {
+function Forecast({ weatherData, infoCardSizeSetter }) {
   const [forecast, setForecast] = useState('hourly');
   const { timezone } = weatherData;
   const { time: hourlyResponseDates, temperature_2m: hourlyTemperatures, weather_code: hourlyWeatherCodes } = weatherData.hourly;
@@ -497,10 +504,14 @@ function Forecast({ weatherData }) {
   })
   function toggleForecastView(e) {
     e.stopPropagation();
+    // infoCardHeight = document.getElementById('info-card').offsetHeight;
+    // console.log(infoCardHeight);
     if (forecast === 'hourly' && e.target.className !== 'in-view') {
       setForecast('daily');
+      infoCardSizeSetter('large');
     } else if (forecast === 'daily' && e.target.className !== 'in-view') {
       setForecast('hourly');
+      infoCardSizeSetter('small');
     } else {
       return;
     }
