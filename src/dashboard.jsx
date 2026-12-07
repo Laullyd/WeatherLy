@@ -59,12 +59,13 @@ function WeatherDashboard() {
   // }, [])
   useEffect(() => {
     const infoCard = document.getElementById('info-card');
-    const infoCardBottom = infoCard.getBoundingClientRect().bottom + window.scrollY;
     const resetPageHeight = () => {
+      const infoCardBottom = infoCard.getBoundingClientRect().bottom + window.scrollY;
       pageHeight = infoCardBottom + 15;
+      console.log('infoCardBottom:', infoCardBottom);
     }
     console.log('pageHieght:', pageHeight);
-    console.log('infoCardBottom:', infoCardBottom);
+    console.log(infoCardSize);
     document.onload = resetPageHeight();
     return () => document.removeEventListener('load', resetPageHeight);
   }, [infoCardSize]);
