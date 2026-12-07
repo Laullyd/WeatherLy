@@ -49,15 +49,15 @@ function WeatherDashboard() {
   } else {
     timeOfTheDay = 'night-midnt';
   }
-  // useEffect(() => {
-  //   const loadNote = () => {
-  //     setTimeout(() => {
-  //       setDashNoteState('note');
-  //     }, 5000);
-  //   }
-  //   document.onload = loadNote();
-  //   return () => document.removeEventListener('load', loadNote);
-  // }, [])
+  useEffect(() => {
+    const loadNote = () => {
+      setTimeout(() => {
+        setDashNoteState('note');
+      }, 5000);
+    }
+    document.onload = loadNote();
+    return () => document.removeEventListener('load', loadNote);
+  }, [])
   useEffect(() => {
     const infoCard = document.getElementById('info-card');
     infoCardBottom = infoCard.getBoundingClientRect().bottom + window.scrollY;
