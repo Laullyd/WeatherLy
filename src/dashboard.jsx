@@ -18,16 +18,18 @@ import { useLocation, useNavigate } from "react-router";
 import { useState, useEffect } from 'react';
 import './dashboard.css'
 
-let pageHeight;
+let outerBackgroundHeight;
 let infoCardHeight;
 let infoCardBottom;
 function WeatherDashboard() {
+  // infoCardBottom = infoCard.getBoundingClientRect().bottom + window.scrollY;
   const [dashSearchedState, setDashSearchedState] = useState('not-searched');
   const [dashNoteState, setDashNoteState] = useState('no-note');
   const [dashModalStatus, setDashModalStatus] = useState('loading');
   const [loadingStatus, setLoadingStatus] = useState('locations-loading');
   const [validState, setValidationState] = useState(true);
   const [timeOfDay, setTimeOfDay] = useState('');
+  const [, setPageHeight] = useState('');
   const [infoCardSize, setInfoCardSize] = useState('small');
   const location = useLocation();
   const navigate = useNavigate();
@@ -47,7 +49,6 @@ function WeatherDashboard() {
   } else {
     timeOfTheDay = 'night-midnt';
   }
-
   // useEffect(() => {
   //   const loadNote = () => {
   //     setTimeout(() => {
@@ -59,15 +60,9 @@ function WeatherDashboard() {
   // }, [])
   useEffect(() => {
     const infoCard = document.getElementById('info-card');
-    const resetPageHeight = () => {
-      const infoCardBottom = infoCard.getBoundingClientRect().bottom + window.scrollY;
-      pageHeight = infoCardBottom + 15;
-      console.log('infoCardBottom:', infoCardBottom);
-    }
-    console.log('pageHieght:', pageHeight);
-    console.log(infoCardSize);
-    document.onload = resetPageHeight();
-    return () => document.removeEventListener('load', resetPageHeight);
+    infoCardBottom = infoCard.getBoundingClientRect().bottom + window.scrollY;
+    outerBackgroundHeight = infoCardBottom + 15;
+    setPageHeight(outerBackgroundHeight);
   }, [infoCardSize]);
   useEffect(() => {
     const loadBackground = () => {
@@ -124,7 +119,7 @@ function WeatherDashboard() {
     return () => document.removeEventListener('load', loadBackground);
   }, [timeOfTheDay, weatherCode]);
   return (
-    <div id='outer-background' style={{height: pageHeight + 'px'}}>
+    <div id='outer-background' style={{height: outerBackgroundHeight + 'px'}}>
       <div id="background" style={{
         backgroundImage: `url(${
           timeOfDay === 'early-mrn' ? eveningTime : 
@@ -162,7 +157,7 @@ function WeatherDashboard() {
         <Header validStateSetter={setValidationState} searchStateSetter={setDashSearchedState} selectedLocation={selectedLocation} weatherDataSetter={setWeatherData} loadingStatusState={loadingStatus} 
         statusStateSetter={setDashModalStatus} validState={validState} dashSearchedState={dashSearchedState} navigate={navigate} />
         <WeatherSummary selectedLocation={selectedLocation} weatherData={weatherData} />
-        <InfoCard weatherData={weatherData} infoCardSizeSetter={setInfoCardSize} />
+        <InfoCard weatherData={weatherData} infoCardSizeSetter={setInfoCardSize} pageHeightSetter={setPageHeight} />
       </div>
     </div>
   ) 
@@ -351,11 +346,11 @@ function Location({ selectedLocation }) {
     </p>
   )
 }
-function InfoCard({ weatherData, infoCardSizeSetter }) {
+function InfoCard({ weatherData, infoCardSizeSetter, pageHeightSetter }) {
   return (
     <div id='info-card'>
       <Current weatherData={weatherData} />
-      <Forecast weatherData={weatherData} infoCardSizeSetter={infoCardSizeSetter} />
+      <Forecast weatherData={weatherData} infoCardSizeSetter={infoCardSizeSetter} pageHeightSetter={pageHeightSetter} />
     </div>
   )
 }
@@ -397,7 +392,7 @@ function Current({ weatherData }) {
     </div>
   )
 }
-function Forecast({ weatherData, infoCardSizeSetter }) {
+function Forecast({ weatherData, infoCardSizeSetter, pageHeightSetter }) {
   const [forecast, setForecast] = useState('hourly');
   const { timezone } = weatherData;
   const { time: hourlyResponseDates, temperature_2m: hourlyTemperatures, weather_code: hourlyWeatherCodes } = weatherData.hourly;
@@ -505,8 +500,6 @@ function Forecast({ weatherData, infoCardSizeSetter }) {
   })
   function toggleForecastView(e) {
     e.stopPropagation();
-    // infoCardHeight = document.getElementById('info-card').offsetHeight;
-    // console.log(infoCardHeight);
     if (forecast === 'hourly' && e.target.className !== 'in-view') {
       setForecast('daily');
       infoCardSizeSetter('large');
@@ -516,6 +509,9 @@ function Forecast({ weatherData, infoCardSizeSetter }) {
     } else {
       return;
     }
+    // const infoCard = document.getElementById('info-card');
+    // infoCardBottom = infoCard.getBoundingClientRect().bottom + window.scrollY;
+    // outerBackgroundHeight = infoCardBottom + 15;
   }
   return (
     <div id='forecast-cont'>
