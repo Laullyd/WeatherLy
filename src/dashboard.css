@@ -96,7 +96,35 @@
           background: var(--accent-deep);
           cursor: pointer;
         }
+
+        @media (max-width: 900px) {
+          padding: 7px 14px;
+          right: 1.5dvw;
+        }
+        @media (max-width: 768px) {
+          padding: 6px 12px;
+          right: 2dvw;
+          top: 1dvh;
+          font-size: 0.85rem;
+        }
       }
+
+      @media (max-width: 900px) {
+        max-width: 55dvw;
+      }
+      @media (max-width: 768px) {
+        max-width: 78dvw;
+      }
+    }
+
+    @media (max-width: 900px) {
+      padding: 5dvh 5dvw;
+      min-height: 28dvh;
+    }
+    @media (max-width: 768px) {
+      padding: 5dvh 6dvw;
+      min-height: 25dvh;
+      max-width: 90dvw;
     }
   }
 }

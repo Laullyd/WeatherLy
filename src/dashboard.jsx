@@ -22,7 +22,6 @@ let outerBackgroundHeight;
 let infoCardHeight;
 let infoCardBottom;
 function WeatherDashboard() {
-  // infoCardBottom = infoCard.getBoundingClientRect().bottom + window.scrollY;
   const [dashSearchedState, setDashSearchedState] = useState('not-searched');
   const [dashNoteState, setDashNoteState] = useState('no-note');
   const [dashModalStatus, setDashModalStatus] = useState('loading');
@@ -509,9 +508,6 @@ function Forecast({ weatherData, infoCardSizeSetter, pageHeightSetter }) {
     } else {
       return;
     }
-    // const infoCard = document.getElementById('info-card');
-    // infoCardBottom = infoCard.getBoundingClientRect().bottom + window.scrollY;
-    // outerBackgroundHeight = infoCardBottom + 15;
   }
   return (
     <div id='forecast-cont'>

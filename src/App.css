@@ -38,6 +38,14 @@
     font-size: 3.8rem;
     font-weight: bold;
     margin-bottom: .2rem;
+
+    @media (max-width: 900px) {
+      font-size: 3.2rem;
+    }
+
+    @media (max-width: 768px) {
+      font-size: 2.5rem;
+    }
   }
   #welcome-sub {
     margin-bottom: 1.5rem;
@@ -79,7 +87,17 @@
   #last-statement {
     margin-top: .8rem;
   }
+
+  @media (max-width: 900px) {
+    max-width: 88dvw;
+    padding: 6dvh 6dvw;
+  }
+  @media (max-width: 768px) {
+    max-width: 92dvw;
+    padding: 5dvh 5dvw;
+  }
 }
+
 #modal-outer-cont {
   position: fixed;
   left: 0;
@@ -100,7 +118,6 @@
     justify-content: center;
     background-color: var(--bg);
     color: var(--text-h);
-    /* padding: 7dvh 7dvw; */
     max-width: 80dvw;
     border-radius: 7px;
     box-shadow: var(--shadow);
@@ -122,6 +139,17 @@
         background: var(--accent-deep);
         cursor: pointer;
       }
+
+      @media (max-width: 900px) {
+        padding: 7px 14px;
+        right: 1.5dvw;
+      }
+      @media (max-width: 768px) {
+        padding: 6px 12px;
+        right: 2dvw;
+        top: 1dvh;
+        font-size: 0.85rem;
+      }
     }
     #location-loading-cont {
       display: flex;
@@ -130,11 +158,27 @@
       justify-content: center;
       min-height: 25dvh;
       min-width: 30dvw;
+
+      @media (max-width: 900px) {
+        min-width: 45dvw;
+        min-height: 25dvh;
+      }
+      @media (max-width: 768px) {
+        min-width: 75dvw;
+        min-height: 22dvh;
+      }
     }
     #loading-spinner {
       color: var(--accent-deep);
       font-size: 2.5rem;
       margin-bottom: 1rem;
+
+      @media (max-width: 900px) {
+        font-size: 2.2rem;
+      }
+      @media (max-width: 768px) {
+        font-size: 2rem;
+      }
     }
     #back {
       position: absolute;
@@ -152,6 +196,17 @@
       &:hover {
         background: var(--accent-deep);
         cursor: pointer;
+      }
+
+      @media (max-width: 900px) {
+        padding: 7px 14px;
+        right: 1.5dvw;
+      }
+      @media (max-width: 768px) {
+        padding: 6px 12px;
+        right: 2dvw;
+        top: 1dvh;
+        font-size: 0.85rem;
       }
     }
     #no-results-cont {
@@ -178,6 +233,15 @@
           cursor: pointer;
         }
       }
+
+      @media (max-width: 900px) {
+        min-width: 45dvw;
+        min-height: 25dvh;
+      }
+      @media (max-width: 768px) {
+        min-width: 75dvw;
+        min-height: 22dvh;
+      }
     }
     #location-results-cont {
       display: flex;
@@ -196,6 +260,14 @@
         margin-bottom: 1rem;
         font-size: 1.2rem;
         font-weight: bold;
+
+        @media (max-width: 900px) {
+          font-size: 1.1rem;
+        }
+        @media (max-width: 768px) {
+          font-size: 1rem;
+          margin-bottom: 0.8rem;
+        }
       }
 
       #location-list {
@@ -226,7 +298,10 @@
           padding: 0;
           border-radius: 7px;
           border: 1px solid var(--border);
-          /* border: 1px solid black; */
+
+          @media (max-width: 768px) {
+            width: 100%;
+          }
         }
 
         li {
@@ -236,7 +311,6 @@
           padding: 1dvh 0;
           border-radius: 7px;
           border-bottom: 1px solid var(--border);
-          /* border: 1px solid green; */
 
           &.highlighted {
             background-color: var(--accent-bg);
@@ -252,7 +326,29 @@
 
           span:first-child {
             margin-left: .5rem;
+
+            @media (max-width: 768px) {
+              margin-left: .35rem;
+            }
           }
+
+          @media (max-width: 900px) {
+            font-size: 0.95rem;
+            padding: 1.2dvh 0;
+          }
+          @media (max-width: 768px) {
+            font-size: 0.85rem;
+            padding: 1.3dvh 0;
+          }
+        }
+
+        @media (max-width: 900px) {
+          min-height: 45dvh;
+          max-height: 55dvh;
+        }
+        @media (max-width: 768px) {
+          min-height: 40dvh;
+          max-height: 50dvh;
         }
       }
       #back-btn {
@@ -270,7 +366,33 @@
           background: var(--accent-deep);
           cursor: pointer;
         }
+
+        @media (max-width: 900px) {
+          padding: 11px 26px;
+          margin-top: 25px;
+        }
+        @media (max-width: 768px) {
+          padding: 10px 22px;
+          margin-top: 20px;
+          font-size: 0.9rem;
+        }
       }
+
+      @media (max-width: 900px) {
+        width: 65dvw;
+        padding: 3dvh 4dvw;
+      }
+      @media (max-width: 768px) {
+        width: 85dvw;
+        padding: 2dvh 4dvw;
+      }
+    }
+
+    @media (max-width: 900px) {
+      max-width: 88dvw;
+    }
+    @media (max-width: 768px) {
+      max-width: 94dvw;
     }
   }
 }
