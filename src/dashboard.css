@@ -54,7 +54,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 100dvh;
+  height: 100%;
   width: 100dvw;
   background: rgba(0, 0, 0, .85);
   z-index: 3;
@@ -65,11 +65,10 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
+    transform: translateY(-60%);
     background-color: var(--bg);
     color: var(--text-h);
     padding: 6dvh 6dvw;
-    /* min-width: 20dvw; */
-    /* max-width: 80dvw; */
     min-height: 30dvh;
     width: fit-content;
     border-radius: 7px;
