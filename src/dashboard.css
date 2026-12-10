@@ -38,6 +38,12 @@
   height: 100dvh;
   width: 100%;
   z-index: 1;
+
+  @media (max-width: 768px) {
+    background-image:
+      linear-gradient(to right, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.3) 55%, transparent 100%),
+      linear-gradient(to top, rgba(0, 0, 0, 0.8) 15%, transparent 65%);
+  }
 }
 #overlay-not-sunny {
   position: absolute;
@@ -48,6 +54,12 @@
   height: 100dvh;
   width: 100%;
   z-index: 1;
+
+  @media (max-width: 768px) {
+    background-image:
+      linear-gradient(to right, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.3) 55%, transparent 100%),
+      linear-gradient(to top, rgba(0, 0, 0, 0.8) 15%, transparent 55%);
+  }
 }
 #overlay-evn {
   position: absolute;
@@ -58,6 +70,10 @@
   height: 100dvh;
   width: 100%;
   z-index: 1;
+
+  @media (max-width: 768px) {
+    background-image: linear-gradient(to top, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.4) 45%, transparent 75%);
+  }
 }
 
 /* Note */
@@ -359,12 +375,32 @@
       font-weight: 400;
       color: #fff;
       margin-left: 1.5dvw;
+
+      @media (max-width: 900px) {
+        font-size: 105%;
+        margin-left: 1dvw;
+      }
+      @media (max-width: 768px) {
+        font-size: 95%;
+        margin-left: 0;
+        text-align: center;
+      }
     }
     #date-time {
       font-weight: 100;
       color: #fff;
       margin-bottom: 10px;
       margin-left: 1.5dvw;
+
+      @media (max-width: 900px) {
+        margin-left: 1dvw;
+      }
+      @media (max-width: 768px) {
+        font-size: 0.9rem;
+        margin-left: 0;
+        margin-bottom: 5px;
+        text-align: center;
+      }
     }
     #weather-cont {
       display: flex;
@@ -394,12 +430,39 @@
         &.fa-cloud {
           color: #B0BEC5;
         }
+
+        @media (max-width: 900px) {
+          font-size: 400%;
+        }
+        @media (max-width: 768px) {
+          font-size: 300%;
+        }
       }
       #temperature {
       color: #fff;
       font-size: 1000%;
       font-weight: 400;
       letter-spacing: -10px;
+
+        @media (max-width: 900px) {
+          font-size: 800%;
+          letter-spacing: -7px;
+        }
+        @media (max-width: 768px) {
+          font-size: 600%;
+          letter-spacing: -4px;
+        }
+      }
+
+      @media (max-width: 900px) {
+        gap: 12px;
+        padding: 1dvw 2dvw;
+        margin-bottom: 20px;
+      }
+      @media (max-width: 768px) {
+        gap: 8px;
+        padding: 1dvw;
+        margin-bottom: 15px;
       }
     }
     #weather-condition {
@@ -407,21 +470,53 @@
       font-weight: 300;
       margin-bottom: 0px;
       margin-left: 1.5dvw;
+
+      @media (max-width: 900px) {
+        margin-left: 1dvw;
+      }
+      @media (max-width: 768px) {
+        font-size: 0.95rem;
+        margin-left: 0;
+        text-align: center;
+      }
     }
     #feel-temp {
       color: #fff;
       font-weight: 300;
       margin-top: -10px;
       margin-left: 1.5dvw;
+
+      @media (max-width: 900px) {
+        margin-left: 1dvw;
+      }
+      @media (max-width: 768px) {
+        font-size: 0.9rem;
+        margin-left: 0;
+        margin-top: -6px;
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 900px) {
+      gap: 16px;
+      padding: 2dvh 3dvw;
+    }
+    @media (max-width: 768px) {
+      gap: 12px;
+      padding: 1dvh 3dvw;
+      width: 100%;
     }
   }
-  #caveat {
-    color: #fff;
-    width: fit-content;
-    font-weight: 500;
-    margin-left: 1.5dvw;
-    position: relative;
-    top: 50px;
+
+  @media (max-width: 900px) {
+    top: 18dvh;
+    min-height: 55dvh;
+    width: 94dvw;
+  }
+  @media (max-width: 768px) {
+    top: 16dvh;
+    min-height: 60dvh;
+    width: 96dvw;
   }
 }
 
@@ -451,6 +546,15 @@
     h2 {
       margin-top: 5px;
     }
+
+    @media (max-width: 768px) {
+      width: 92%;
+
+      h2 {
+        font-size: 1.1rem;
+        margin-top: 3px;
+      }
+    }
   }
   #current-info-cont {
     display: flex;
@@ -470,6 +574,25 @@
       border-radius: 10px;
       box-shadow: var(--shadow);
       /* border: 1px solid black; */
+    }
+
+    @media (max-width: 900px) {
+      flex-wrap: wrap;
+      gap: 14px;
+
+      .current-info {
+        flex: 1 1 calc(50% - 14px);
+        box-sizing: border-box;
+      }
+    }
+    @media (max-width: 768px) {
+      gap: 10px;
+      padding: 12px 0;
+
+      .current-info {
+        flex: 1 1 calc(50% - 10px);
+        padding: 2dvh 2dvw;
+      }
     }
   }
   #forecast-cont {
@@ -495,6 +618,10 @@
 
       #titles-inner-cont {
         text-align: left;
+
+        @media (max-width: 768px) {
+          font-size: 0.95rem;
+        }
       }
 
       #forecast-toggle {
@@ -516,6 +643,31 @@
             background: var(--accent-deep);
             color: var(--bg);
           }
+        }
+
+        @media (max-width: 900px) {
+          min-width: 14dvw;
+        }
+        @media (max-width: 768px) {
+          min-width: 35%;
+          width: 35%;
+
+          p {
+            padding: 0.6dvh 2dvw;
+            font-size: 0.85rem;
+            text-align: center;
+          }
+        }
+      }
+
+      @media (max-width: 768px) {
+        gap: 10px;
+        margin-bottom: 12px;
+        flex-wrap: wrap;
+
+        #titles-inner-cont {
+          flex: 1;
+          min-width: 0;
         }
       }
     }
@@ -561,7 +713,53 @@
         .precipitation-chance {
           margin-right: 80px;
         }
+
+        @media (max-width: 900px) {
+          padding: 14px 2.5dvw;
+          gap: 6px;
+        }
+        @media (max-width: 768px) {
+          padding: 12px 4dvw;
+          gap: 5px;
+
+          h4 {
+            margin: 5px;
+            font-size: 0.9rem;
+          }
+          .weather-meanings {
+            font-size: 0.8rem;
+            margin-bottom: 14px;
+          }
+          .precipitation-chance {
+            margin-right: 0;
+            font-size: 0.8rem;
+          }
+        }
+      }
+
+      @media (max-width: 768px) {
+        gap: 10px;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        -webkit-overflow-scrolling: touch;
       }
     }
+
+    @media (max-width: 900px) {
+      padding: 16px 2dvw;
+    }
+    @media (max-width: 768px) {
+      width: 92%;
+      padding: 14px 3dvw;
+    }
+  }
+
+  @media (max-width: 900px) {
+    top: 74%;
+    width: 94dvw;
+  }
+  @media (max-width: 768px) {
+    top: 78%;
+    width: 94dvw;
   }
 }
