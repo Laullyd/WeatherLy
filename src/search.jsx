@@ -262,7 +262,7 @@ function updateStates(outcome, statusStateSetter) {
 function SearchCont({ validStateSetter, validateInput, startSearch, handleSearchAndAfter }) {
   return  (
     <div id="search-cont">
-      <input id="city-input" type="text" placeholder="Enter City Name..." onKeyDown={startSearch} onInput={((event) => validateInput(event, validStateSetter))}/>
+      <input id="city-input" type="text" placeholder="Enter City Name (anywhere in he world)..." onKeyDown={startSearch} onInput={((event) => validateInput(event, validStateSetter))}/>
       <button id="search-btn" type="button" onClick={handleSearchAndAfter}>
         <i className="fa-solid fa-search search-icon"></i>
       </button>
