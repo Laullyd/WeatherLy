@@ -255,8 +255,8 @@ function Header({ validStateSetter, searchStateSetter, selectedLocation, weather
   )
 }
 function WeatherSummary({ selectedLocation, weatherData }) {
-  const { time: timeNow, weather_code: weatherCode, is_day: isDay, temperature_2m: temperature, apparent_temperature: apparentTemperature } = weatherData.current;
-  const { temperature_2m: temperatureUnit, apparent_temperature: apparentTemperatureUnit } = weatherData.current_units;
+  const { time: timeNow, weather_code: weatherCode, is_day: isDay, temperature_2m: temperature, apparent_temperature: apparentTemperature, precipitation_probability: currentPrecipitationProbability } = weatherData.current;
+  const { temperature_2m: temperatureUnit, apparent_temperature: apparentTemperatureUnit, precipitation_probability: currentPrecipitationProbabilityUnit } = weatherData.current_units;
   const { timezone } = weatherData;
   const weatherCodeMeanings = {
     "0": "Clear sky",
@@ -332,6 +332,7 @@ function WeatherSummary({ selectedLocation, weatherData }) {
           {weatherCodeMeanings[weatherCode]}
         </p>
         <p id='feel-temp'> Currently feels like {`${Number(apparentTemperature).toFixed() + apparentTemperatureUnit}`}</p>
+        <p id='precipitation-chance'>{currentPrecipitationProbability + currentPrecipitationProbabilityUnit} chance of rain today</p>
       </div>
     </div>
   )
@@ -398,7 +399,7 @@ function Forecast({ weatherData, infoCardSizeSetter, pageHeightSetter }) {
   const { temperature_2m: hourlyTemperatureUnit } = weatherData.hourly_units;
   const { time: dailyResponseDates, temperature_2m_max: dailyTemperaturesMax, temperature_2m_min: dailyTemperaturesMin, weather_code: dailyWeatherCodes, precipitation_probability_max: dailyPrecipitationProbability } = weatherData.daily;
   const { precipitation_probability_max: dailyPrecipitationProbabilityUnit } = weatherData.daily_units;
-  const { temperature_2m_max: dailyTemperatureUnit } = weatherData.daily_units;
+  // const { temperature_2m_max: dailyTemperatureUnit } = weatherData.daily_units;
   const weatherCodeMeanings = {
     "0": "Clear sky",
     "1": "Mainly clear",
